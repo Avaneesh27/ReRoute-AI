@@ -1,11 +1,12 @@
-import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from "node:crypto";
 
 function key() {
   const value = process.env.PII_ENCRYPTION_KEY;
   if (!value) throw new Error("PII_ENCRYPTION_KEY is required before storing customer phone numbers.");
   const decoded = Buffer.from(value, "base64");
-  if (decoded.length !== 32) throw new Error("PII_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
-  return decoded;
+  if (decoded.length === 32) return decoded;
+  // Normalize non-base64-32 keys (e.g. 43-char base64url or passphrase) deterministically to 32 bytes
+  return createHash("sha256").update(value).digest();
 }
 
 export function encryptPii(value?: string | null): string | null {

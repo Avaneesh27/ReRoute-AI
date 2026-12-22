@@ -198,7 +198,14 @@ export async function processCustomerMessage(conversationId: string, customerTex
 
   // 1. Safety & policy guards
   if (extraction.intent === "opt_out") {
-    await recovery.executeOptOut(shipment.id, shipment.awb, shipment.phoneHash);
+    if (shipment.isDemo) {
+      await prisma.$transaction([
+        prisma.shipment.update({ where: { id: shipment.id }, data: { status: "opted_out", recoveryStatus: "opted_out" } }),
+        prisma.shipmentTimeline.create({ data: { shipmentId: shipment.id, eventType: "customer_opted_out", actor: "ai_agent", metadata: { demo: true } } }),
+      ]);
+    } else {
+      await recovery.executeOptOut(shipment.id, shipment.awb, shipment.phoneHash);
+    }
     await prisma.conversation.update({
       where: { id: conversation.id },
       data: { optedOut: true },
@@ -301,7 +308,9 @@ export async function processCustomerMessage(conversationId: string, customerTex
       );
     }
 
-    const pincodeCheck = await recovery.checkPincodeServiceability(fields.pincode!);
+    const pincodeCheck = shipment.isDemo
+      ? { serviceable: !fields.pincode!.endsWith("999"), city: shipment.city ?? "Pune" }
+      : await recovery.checkPincodeServiceability(fields.pincode!);
     if (!pincodeCheck.serviceable) {
       const badPin = fields.pincode!;
       fields.pincode = null;
@@ -317,18 +326,32 @@ export async function processCustomerMessage(conversationId: string, customerTex
     }
 
     const city = fields.city ?? pincodeCheck.city ?? shipment.city ?? "Unknown";
-    await recovery.executeAddressUpdate(shipment.id, shipment.awb, {
-      line1: fields.line1!,
-      landmark: fields.landmark!,
-      city,
-      pincode: fields.pincode!,
-    });
+    if (shipment.isDemo) {
+      await prisma.$transaction([
+        prisma.shipment.update({ where: { id: shipment.id }, data: { city, status: "address_updated", recoveryStatus: "address_corrected" } }),
+        prisma.shipmentTimeline.create({ data: { shipmentId: shipment.id, eventType: "address_updated", actor: "ai_agent", metadata: { city, demo: true } } }),
+      ]);
+    } else {
+      await recovery.executeAddressUpdate(shipment.id, shipment.awb, {
+        line1: fields.line1!,
+        landmark: fields.landmark!,
+        city,
+        pincode: fields.pincode!,
+      });
+    }
     return sendReply(renderTemplate(replyLang, "confirm_address", { awb: shipment.awb }), "resolved", true);
   }
 
   if (activeFlow === "prepaid") {
     if (extraction.intent === "switch_prepaid" || extraction.intent === "confirm_yes") {
-      await recovery.executeSwitchPrepaid(shipment.id, shipment.awb);
+      if (shipment.isDemo) {
+        await prisma.$transaction([
+          prisma.shipment.update({ where: { id: shipment.id }, data: { status: "prepaid", paymentMode: "PREPAID", recoveryStatus: "prepaid_completed" } }),
+          prisma.shipmentTimeline.create({ data: { shipmentId: shipment.id, eventType: "switched_to_prepaid", actor: "ai_agent", metadata: { demo: true } } }),
+        ]);
+      } else {
+        await recovery.executeSwitchPrepaid(shipment.id, shipment.awb);
+      }
       return sendReply(renderTemplate(replyLang, "confirm_prepaid", { awb: shipment.awb }), "resolved", true);
     }
     return sendReply(
@@ -340,11 +363,18 @@ export async function processCustomerMessage(conversationId: string, customerTex
 
   if (activeFlow === "rto") {
     if (extraction.intent === "confirm_rto" || extraction.intent === "confirm_yes") {
-      await recovery.executeConfirmRto(
-        shipment.id,
-        shipment.awb,
-        fields.rto_reason ?? "Customer confirmed refusal/RTO"
-      );
+      if (shipment.isDemo) {
+        await prisma.$transaction([
+          prisma.shipment.update({ where: { id: shipment.id }, data: { status: "rto_confirmed", recoveryStatus: "rto_confirmed" } }),
+          prisma.shipmentTimeline.create({ data: { shipmentId: shipment.id, eventType: "rto_confirmed", actor: "ai_agent", metadata: { demo: true } } }),
+        ]);
+      } else {
+        await recovery.executeConfirmRto(
+          shipment.id,
+          shipment.awb,
+          fields.rto_reason ?? "Customer confirmed refusal/RTO"
+        );
+      }
       return sendReply(renderTemplate(replyLang, "confirm_rto", { awb: shipment.awb }), "rto_confirmed", true);
     }
     return sendReply(
@@ -389,10 +419,24 @@ export async function processCustomerMessage(conversationId: string, customerTex
     );
   }
 
-  await recovery.executeReattempt(shipment.id, shipment.awb, {
-    date: fields.preferred_date!,
-    slot: fields.preferred_slot!,
-  });
+  if (shipment.isDemo) {
+    await prisma.$transaction([
+      prisma.shipment.update({ where: { id: shipment.id }, data: { status: "reattempt_scheduled", recoveryStatus: "rescheduled" } }),
+      prisma.shipmentTimeline.create({
+        data: {
+          shipmentId: shipment.id,
+          eventType: "reattempt_scheduled",
+          actor: "ai_agent",
+          metadata: { date: fields.preferred_date!, slot: fields.preferred_slot!, demo: true },
+        },
+      }),
+    ]);
+  } else {
+    await recovery.executeReattempt(shipment.id, shipment.awb, {
+      date: fields.preferred_date!,
+      slot: fields.preferred_slot!,
+    });
+  }
 
   return sendReply(
     renderTemplate(replyLang, "confirm_reattempt", {

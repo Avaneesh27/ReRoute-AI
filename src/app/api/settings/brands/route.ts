@@ -23,6 +23,8 @@ const brandSchema = z.object({
   allowedActions: z.array(z.enum(["reattempt", "address_update", "prepaid", "rto"])).min(1),
   lowConfidenceThreshold: z.number().min(0.3).max(0.95).default(0.6),
   maxReminders: z.number().int().min(0).max(2).default(1),
+  whatsappTemplates: z.record(z.string()).optional(),
+  businessRules: z.record(z.unknown()).optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -41,6 +43,8 @@ export async function POST(request: NextRequest) {
         allowedActions: parsed.data.allowedActions,
         escalationRules: { lowConfidenceThreshold: parsed.data.lowConfidenceThreshold, escalateOnAbuse: true },
         conversationSettings: { maxReminders: parsed.data.maxReminders, reminderDelayMinutes: 30 },
+        whatsappTemplates: (parsed.data.whatsappTemplates ?? {}) as object,
+        businessRules: (parsed.data.businessRules ?? { allowSundayDelivery: false, maxDaysAhead: 3 }) as object,
       },
       update: {
         tone: parsed.data.tone,
@@ -48,6 +52,8 @@ export async function POST(request: NextRequest) {
         allowedActions: parsed.data.allowedActions,
         escalationRules: { lowConfidenceThreshold: parsed.data.lowConfidenceThreshold, escalateOnAbuse: true },
         conversationSettings: { maxReminders: parsed.data.maxReminders, reminderDelayMinutes: 30 },
+        whatsappTemplates: parsed.data.whatsappTemplates ? (parsed.data.whatsappTemplates as object) : undefined,
+        businessRules: parsed.data.businessRules ? (parsed.data.businessRules as object) : undefined,
       },
     });
     return NextResponse.json({ brand });

@@ -1,4 +1,6 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config({ path: ".env.local" });
+dotenv.config({ path: ".env" });
 import { cleanupSimulationData, runConversationSimulation, type TestingMode } from "../src/lib/testing/simulator";
 
 async function main() {

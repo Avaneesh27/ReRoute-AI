@@ -11,6 +11,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
+    "db:seed:demo": "tsx scripts/seed-demo.ts",
     "test": "vitest run",
     "test:simulation": "tsx scripts/simulate-conversations.ts --count=50 --mode=mock",
     "test:simulation:200": "tsx scripts/simulate-conversations.ts --count=200 --mode=mock",

@@ -13,15 +13,26 @@ export async function GET(request: NextRequest) {
   if (filter === "escalated") where.humanTakeover = true;
   if (filter === "open") where.status = "open";
   if (filter === "opted_out") where.optedOut = true;
+  if (filter === "whatsapp") where.channel = "whatsapp";
 
   try {
     const conversations = await prisma.conversation.findMany({
       where,
-      orderBy: { updatedAt: "desc" },
+      orderBy: { lastMessageAt: "desc" },
       take: 100,
       include: {
         shipment: {
-          select: { awb: true, brand: true, reasonCode: true, status: true, city: true, codAmount: true },
+          select: {
+            awb: true,
+            brand: true,
+            reasonCode: true,
+            status: true,
+            city: true,
+            codAmount: true,
+            customerNameMasked: true,
+            phoneMasked: true,
+            isDemo: true,
+          },
         },
         messages: { orderBy: { createdAt: "desc" }, take: 1 },
         humanAssignments: { where: { status: "assigned" }, take: 1 },

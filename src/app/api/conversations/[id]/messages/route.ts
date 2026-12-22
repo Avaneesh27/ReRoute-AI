@@ -3,6 +3,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { maskPii } from "@/lib/pii";
 import { processCustomerMessage } from "@/lib/agent/orchestrator";
+import { RecoveryService } from "@/services/recovery.service";
+import { addDaysIst } from "@/lib/agent/validators";
 
 export const runtime = "nodejs";
 
@@ -17,15 +19,22 @@ export async function GET(
       include: {
         shipment: {
           select: {
+            id: true,
             awb: true,
             brand: true,
             reasonCode: true,
             status: true,
+            recoveryStatus: true,
+            isDemo: true,
             city: true,
+            state: true,
+            customerNameMasked: true,
+            phoneMasked: true,
             codAmount: true,
             paymentMode: true,
             courierRemark: true,
-            timeline: { orderBy: { createdAt: "desc" }, take: 20 },
+            timeline: { orderBy: { createdAt: "desc" }, take: 25 },
+            actions: { orderBy: { createdAt: "desc" }, take: 10 },
           },
         },
         messages: { orderBy: { createdAt: "asc" } },
@@ -35,6 +44,9 @@ export async function GET(
     });
     if (!conversation) {
       return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    }
+    if (conversation.unreadCount > 0) {
+      await prisma.conversation.update({ where: { id }, data: { unreadCount: 0 } }).catch(() => null);
     }
     return NextResponse.json({ conversation });
   } catch (error) {
@@ -48,8 +60,18 @@ export async function GET(
 const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("customer_message"), text: z.string().min(1).max(2000) }),
   z.object({ type: z.literal("operator_message"), text: z.string().min(1).max(2000), operatorName: z.string().min(1).max(100) }),
+  z.object({ type: z.literal("internal_note"), text: z.string().min(1).max(2000), operatorName: z.string().min(1).max(100) }),
   z.object({ type: z.literal("takeover"), operatorName: z.string().min(1).max(100), reason: z.string().max(300).optional() }),
+  z.object({ type: z.literal("assign"), operatorName: z.string().min(1).max(100), reason: z.string().max(300).optional() }),
   z.object({ type: z.literal("resume_ai"), operatorName: z.string().min(1).max(100) }),
+  z.object({ type: z.literal("resolve"), operatorName: z.string().min(1).max(100), notes: z.string().max(500).optional() }),
+  z.object({ type: z.literal("close"), operatorName: z.string().min(1).max(100) }),
+  z.object({
+    type: z.literal("trigger_action"),
+    actionType: z.enum(["reattempt", "prepaid", "rto"]),
+    operatorName: z.string().min(1).max(100),
+    slot: z.enum(["morning", "afternoon", "evening"]).optional(),
+  }),
 ]);
 
 export async function POST(
@@ -63,7 +85,10 @@ export async function POST(
   }
 
   try {
-    const conv = await prisma.conversation.findUnique({ where: { id } });
+    const conv = await prisma.conversation.findUnique({
+      where: { id },
+      include: { shipment: true },
+    });
     if (!conv) return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
 
     const data = parsed.data;
@@ -86,6 +111,10 @@ export async function POST(
             deliveryStatus: "sent",
           },
         }),
+        prisma.conversation.update({
+          where: { id },
+          data: { lastMessageAt: new Date() },
+        }),
         prisma.shipmentTimeline.create({
           data: {
             shipmentId: conv.shipmentId,
@@ -98,30 +127,116 @@ export async function POST(
       return NextResponse.json({ ok: true });
     }
 
-    if (data.type === "takeover") {
+    if (data.type === "internal_note") {
+      await prisma.$transaction([
+        prisma.message.create({
+          data: {
+            conversationId: id,
+            sender: "operator",
+            textMasked: maskPii(data.text),
+            language: conv.language,
+            deliveryStatus: "sent",
+            isInternalNote: true,
+          },
+        }),
+        prisma.shipmentTimeline.create({
+          data: {
+            shipmentId: conv.shipmentId,
+            eventType: "internal_note_added",
+            actor: data.operatorName,
+            metadata: { conversationId: id },
+          },
+        }),
+      ]);
+      return NextResponse.json({ ok: true });
+    }
+
+    if (data.type === "takeover" || data.type === "assign") {
       await prisma.$transaction([
         prisma.conversation.update({
           where: { id },
           data: { humanTakeover: true, state: "human_takeover" },
+        }),
+        prisma.humanAssignment.updateMany({
+          where: { conversationId: id, status: "assigned" },
+          data: { status: "reassigned" },
         }),
         prisma.humanAssignment.create({
           data: {
             conversationId: id,
             operatorName: data.operatorName,
             status: "assigned",
-            reason: data.reason ?? "Manual operator takeover",
+            reason: data.reason ?? (data.type === "takeover" ? "Manual operator takeover" : "Reassigned to operator"),
           },
         }),
         prisma.shipmentTimeline.create({
           data: {
             shipmentId: conv.shipmentId,
-            eventType: "human_takeover",
+            eventType: data.type === "takeover" ? "human_takeover" : "operator_assigned",
             actor: data.operatorName,
             metadata: { conversationId: id },
           },
         }),
       ]);
       return NextResponse.json({ ok: true, humanTakeover: true });
+    }
+
+    if (data.type === "resolve" || data.type === "close") {
+      const nextState = data.type === "resolve" ? "resolved" : "closed_politely";
+      await prisma.$transaction([
+        prisma.conversation.update({
+          where: { id },
+          data: { status: "closed", state: nextState, resolvedAt: new Date() },
+        }),
+        prisma.humanAssignment.updateMany({
+          where: { conversationId: id, status: "assigned" },
+          data: { status: "resolved", resolvedAt: new Date(), notes: data.type === "resolve" ? data.notes ?? null : null },
+        }),
+        prisma.shipmentTimeline.create({
+          data: {
+            shipmentId: conv.shipmentId,
+            eventType: data.type === "resolve" ? "conversation_resolved" : "conversation_closed",
+            actor: data.operatorName,
+            metadata: { conversationId: id },
+          },
+        }),
+      ]);
+      return NextResponse.json({ ok: true });
+    }
+
+    if (data.type === "trigger_action") {
+      const recovery = new RecoveryService();
+      if (data.actionType === "reattempt") {
+        const date = addDaysIst(1);
+        const slot = data.slot ?? "morning";
+        if (conv.shipment.isDemo) {
+          await prisma.$transaction([
+            prisma.shipment.update({ where: { id: conv.shipmentId }, data: { status: "reattempt_scheduled", recoveryStatus: "rescheduled" } }),
+            prisma.shipmentTimeline.create({ data: { shipmentId: conv.shipmentId, eventType: "reattempt_scheduled", actor: data.operatorName, metadata: { date, slot, demo: true } } }),
+          ]);
+        } else {
+          await recovery.executeReattempt(conv.shipmentId, conv.shipment.awb, { date, slot }, data.operatorName);
+        }
+      } else if (data.actionType === "prepaid") {
+        if (conv.shipment.isDemo) {
+          await prisma.$transaction([
+            prisma.shipment.update({ where: { id: conv.shipmentId }, data: { status: "prepaid", paymentMode: "PREPAID", recoveryStatus: "prepaid_completed" } }),
+            prisma.shipmentTimeline.create({ data: { shipmentId: conv.shipmentId, eventType: "switched_to_prepaid", actor: data.operatorName, metadata: { demo: true } } }),
+          ]);
+        } else {
+          await recovery.executeSwitchPrepaid(conv.shipmentId, conv.shipment.awb, data.operatorName);
+        }
+      } else if (data.actionType === "rto") {
+        if (conv.shipment.isDemo) {
+          await prisma.$transaction([
+            prisma.shipment.update({ where: { id: conv.shipmentId }, data: { status: "rto_confirmed", recoveryStatus: "rto_confirmed" } }),
+            prisma.shipmentTimeline.create({ data: { shipmentId: conv.shipmentId, eventType: "rto_confirmed", actor: data.operatorName, metadata: { demo: true } } }),
+          ]);
+        } else {
+          await recovery.executeConfirmRto(conv.shipmentId, conv.shipment.awb, "Operator confirmed RTO", data.operatorName);
+        }
+      }
+      return NextResponse.json({ ok: true });
     }
 
     // resume_ai

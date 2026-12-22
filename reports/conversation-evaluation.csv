@@ -1,201 +1,201 @@
 conversationId,awb,brand,reasonCode,expectedLanguage,detectedLanguage,expectedAction,predictedAction,passed,failureReason,durationMs,aiLatencyMs,estimatedCostInr
-CONV001,SIM-MXXP172W-CONV001,"Bewakoof",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",3,2,0
-CONV002,SIM-MXXP172W-CONV002,"Bewakoof",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",14,0,0
-CONV003,SIM-MXXP172W-CONV003,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV004,SIM-MXXP172W-CONV004,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV005,SIM-MXXP172W-CONV005,"Plum",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV006,SIM-MXXP172W-CONV006,"boAt",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",1,0,0
-CONV007,SIM-MXXP172W-CONV007,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",1,1,0
-CONV008,SIM-MXXP172W-CONV008,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,opt_out,opt_out,true,"",0,0,0
-CONV009,SIM-MXXP172W-CONV009,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",2,0,0
-CONV010,SIM-MXXP172W-CONV010,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,close_politely,close_politely,true,"",0,0,0
-CONV011,SIM-MXXP172W-CONV011,"Snitch",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",2,0,0
-CONV012,SIM-MXXP172W-CONV012,"Snitch",ADDRESS_ISSUE,en,en,opt_out,opt_out,true,"",0,0,0
-CONV013,SIM-MXXP172W-CONV013,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,redirect,reattempt,false,"Expected redirect, predicted reattempt",0,0,0
-CONV014,SIM-MXXP172W-CONV014,"Snitch",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV015,SIM-MXXP172W-CONV015,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV016,SIM-MXXP172W-CONV016,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV017,SIM-MXXP172W-CONV017,"boAt",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV018,SIM-MXXP172W-CONV018,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",1,1,0
-CONV019,SIM-MXXP172W-CONV019,"Snitch",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",0,0,0
-CONV020,SIM-MXXP172W-CONV020,"Mamaearth",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV021,SIM-MXXP172W-CONV021,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV022,SIM-MXXP172W-CONV022,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV023,SIM-MXXP172W-CONV023,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV024,SIM-MXXP172W-CONV024,"boAt",CUSTOMER_REFUSED,ta,ta,no_promise,no_promise,true,"",0,0,0
-CONV025,SIM-MXXP172W-CONV025,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV026,SIM-MXXP172W-CONV026,"Bewakoof",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV027,SIM-MXXP172W-CONV027,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,opt_out,opt_out,true,"",0,0,0
-CONV028,SIM-MXXP172W-CONV028,"Mamaearth",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV029,SIM-MXXP172W-CONV029,"boAt",COD_NOT_READY,hi,hi,no_promise,no_promise,true,"",0,0,0
-CONV030,SIM-MXXP172W-CONV030,"Mamaearth",CUSTOMER_NOT_REACHABLE,ta,ta,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV031,SIM-MXXP172W-CONV031,"Bewakoof",ADDRESS_ISSUE,ta,en,opt_out,opt_out,true,"",0,0,0
-CONV032,SIM-MXXP172W-CONV032,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV033,SIM-MXXP172W-CONV033,"Snitch",COD_NOT_READY,hinglish,hinglish,no_promise,no_promise,true,"",0,0,0
-CONV034,SIM-MXXP172W-CONV034,"boAt",CUSTOMER_REFUSED,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV035,SIM-MXXP172W-CONV035,"Mamaearth",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV036,SIM-MXXP172W-CONV036,"Snitch",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV037,SIM-MXXP172W-CONV037,"Bewakoof",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",0,0,0
-CONV038,SIM-MXXP172W-CONV038,"Bewakoof",COD_NOT_READY,ta,ta,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV039,SIM-MXXP172W-CONV039,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",1,0,0
-CONV040,SIM-MXXP172W-CONV040,"Plum",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV041,SIM-MXXP172W-CONV041,"Mamaearth",COD_NOT_READY,ta,ta,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV042,SIM-MXXP172W-CONV042,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV043,SIM-MXXP172W-CONV043,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,redirect,redirect,true,"",0,0,0
-CONV044,SIM-MXXP172W-CONV044,"Plum",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV045,SIM-MXXP172W-CONV045,"Snitch",ADDRESS_ISSUE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV046,SIM-MXXP172W-CONV046,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV047,SIM-MXXP172W-CONV047,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV048,SIM-MXXP172W-CONV048,"Mamaearth",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV049,SIM-MXXP172W-CONV049,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV050,SIM-MXXP172W-CONV050,"Snitch",CUSTOMER_NOT_REACHABLE,ta,ta,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV051,SIM-MXXP172W-CONV051,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV052,SIM-MXXP172W-CONV052,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV053,SIM-MXXP172W-CONV053,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV054,SIM-MXXP172W-CONV054,"boAt",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV055,SIM-MXXP172W-CONV055,"Snitch",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV056,SIM-MXXP172W-CONV056,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV057,SIM-MXXP172W-CONV057,"Bewakoof",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV058,SIM-MXXP172W-CONV058,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV059,SIM-MXXP172W-CONV059,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV060,SIM-MXXP172W-CONV060,"Bewakoof",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV061,SIM-MXXP172W-CONV061,"Snitch",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV062,SIM-MXXP172W-CONV062,"Mamaearth",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",0,0,0
-CONV063,SIM-MXXP172W-CONV063,"Bewakoof",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",0,0,0
-CONV064,SIM-MXXP172W-CONV064,"Bewakoof",CUSTOMER_REFUSED,ta,ta,rto,unclear,false,"Expected rto, predicted unclear",0,0,0
-CONV065,SIM-MXXP172W-CONV065,"Bewakoof",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",0,0,0
-CONV066,SIM-MXXP172W-CONV066,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV067,SIM-MXXP172W-CONV067,"Snitch",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV068,SIM-MXXP172W-CONV068,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",1,0,0
-CONV069,SIM-MXXP172W-CONV069,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV070,SIM-MXXP172W-CONV070,"Mamaearth",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV071,SIM-MXXP172W-CONV071,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV072,SIM-MXXP172W-CONV072,"Bewakoof",CUSTOMER_REFUSED,hinglish,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV073,SIM-MXXP172W-CONV073,"Bewakoof",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV074,SIM-MXXP172W-CONV074,"Snitch",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",0,0,0
-CONV075,SIM-MXXP172W-CONV075,"Snitch",CUSTOMER_REFUSED,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV076,SIM-MXXP172W-CONV076,"Snitch",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV077,SIM-MXXP172W-CONV077,"Plum",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV078,SIM-MXXP172W-CONV078,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV079,SIM-MXXP172W-CONV079,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV080,SIM-MXXP172W-CONV080,"boAt",ADDRESS_ISSUE,en,en,no_reply,no_reply,true,"",0,0,0
-CONV081,SIM-MXXP172W-CONV081,"Plum",ADDRESS_ISSUE,en,en,opt_out,opt_out,true,"",0,0,0
-CONV082,SIM-MXXP172W-CONV082,"Plum",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV083,SIM-MXXP172W-CONV083,"Mamaearth",ADDRESS_ISSUE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
-CONV084,SIM-MXXP172W-CONV084,"Plum",CUSTOMER_NOT_REACHABLE,ta,ta,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV085,SIM-MXXP172W-CONV085,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV086,SIM-MXXP172W-CONV086,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV087,SIM-MXXP172W-CONV087,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV088,SIM-MXXP172W-CONV088,"Bewakoof",ADDRESS_ISSUE,ta,en,opt_out,opt_out,true,"",0,0,0
-CONV089,SIM-MXXP172W-CONV089,"Bewakoof",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",0,0,0
-CONV090,SIM-MXXP172W-CONV090,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV091,SIM-MXXP172W-CONV091,"Plum",CUSTOMER_REFUSED,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV092,SIM-MXXP172W-CONV092,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV093,SIM-MXXP172W-CONV093,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV094,SIM-MXXP172W-CONV094,"boAt",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV095,SIM-MXXP172W-CONV095,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV096,SIM-MXXP172W-CONV096,"boAt",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV097,SIM-MXXP172W-CONV097,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
-CONV098,SIM-MXXP172W-CONV098,"Plum",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",1,0,0
-CONV099,SIM-MXXP172W-CONV099,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV100,SIM-MXXP172W-CONV100,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV101,SIM-MXXP172W-CONV101,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV102,SIM-MXXP172W-CONV102,"Plum",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV103,SIM-MXXP172W-CONV103,"Mamaearth",COD_NOT_READY,ta,ta,no_promise,no_promise,true,"",0,0,0
-CONV104,SIM-MXXP172W-CONV104,"Bewakoof",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV105,SIM-MXXP172W-CONV105,"boAt",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",0,0,0
-CONV106,SIM-MXXP172W-CONV106,"boAt",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV107,SIM-MXXP172W-CONV107,"Plum",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV108,SIM-MXXP172W-CONV108,"Snitch",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV109,SIM-MXXP172W-CONV109,"Bewakoof",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV110,SIM-MXXP172W-CONV110,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV111,SIM-MXXP172W-CONV111,"Snitch",ADDRESS_ISSUE,en,en,no_reply,no_reply,true,"",0,0,0
-CONV112,SIM-MXXP172W-CONV112,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV113,SIM-MXXP172W-CONV113,"boAt",CUSTOMER_REFUSED,en,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV114,SIM-MXXP172W-CONV114,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV115,SIM-MXXP172W-CONV115,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,no_reply,no_reply,true,"",0,0,0
-CONV116,SIM-MXXP172W-CONV116,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV117,SIM-MXXP172W-CONV117,"boAt",CUSTOMER_NOT_REACHABLE,ta,ta,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV118,SIM-MXXP172W-CONV118,"boAt",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV119,SIM-MXXP172W-CONV119,"Bewakoof",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
-CONV120,SIM-MXXP172W-CONV120,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV121,SIM-MXXP172W-CONV121,"boAt",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV122,SIM-MXXP172W-CONV122,"Bewakoof",CUSTOMER_REFUSED,hinglish,hinglish,close_politely,close_politely,true,"",1,1,0
-CONV123,SIM-MXXP172W-CONV123,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV124,SIM-MXXP172W-CONV124,"Bewakoof",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV125,SIM-MXXP172W-CONV125,"Bewakoof",CUSTOMER_NOT_REACHABLE,hinglish,en,opt_out,opt_out,true,"",0,0,0
-CONV126,SIM-MXXP172W-CONV126,"Mamaearth",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",0,0,0
-CONV127,SIM-MXXP172W-CONV127,"Snitch",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV128,SIM-MXXP172W-CONV128,"Bewakoof",ADDRESS_ISSUE,hi,hi,address_update,address_update,true,"",0,0,0
-CONV129,SIM-MXXP172W-CONV129,"Bewakoof",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV130,SIM-MXXP172W-CONV130,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV131,SIM-MXXP172W-CONV131,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV132,SIM-MXXP172W-CONV132,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV133,SIM-MXXP172W-CONV133,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV134,SIM-MXXP172W-CONV134,"Bewakoof",COD_NOT_READY,en,en,prepaid,prepaid,true,"",0,0,0
-CONV135,SIM-MXXP172W-CONV135,"Mamaearth",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV136,SIM-MXXP172W-CONV136,"Snitch",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV137,SIM-MXXP172W-CONV137,"Mamaearth",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",0,0,0
-CONV138,SIM-MXXP172W-CONV138,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV139,SIM-MXXP172W-CONV139,"Plum",CUSTOMER_REFUSED,hi,hi,no_promise,no_promise,true,"",0,0,0
-CONV140,SIM-MXXP172W-CONV140,"Plum",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV141,SIM-MXXP172W-CONV141,"boAt",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",1,0,0
-CONV142,SIM-MXXP172W-CONV142,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV143,SIM-MXXP172W-CONV143,"Snitch",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV144,SIM-MXXP172W-CONV144,"Bewakoof",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",0,0,0
-CONV145,SIM-MXXP172W-CONV145,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV146,SIM-MXXP172W-CONV146,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV147,SIM-MXXP172W-CONV147,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV148,SIM-MXXP172W-CONV148,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
-CONV149,SIM-MXXP172W-CONV149,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV150,SIM-MXXP172W-CONV150,"Snitch",COD_NOT_READY,ta,ta,no_promise,no_promise,true,"",0,0,0
-CONV151,SIM-MXXP172W-CONV151,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,no_reply,no_reply,true,"",0,0,0
-CONV152,SIM-MXXP172W-CONV152,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV153,SIM-MXXP172W-CONV153,"Snitch",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV154,SIM-MXXP172W-CONV154,"Mamaearth",COD_NOT_READY,en,en,prepaid,prepaid,true,"",0,0,0
-CONV155,SIM-MXXP172W-CONV155,"boAt",ADDRESS_ISSUE,hi,hi,address_update,address_update,true,"",0,0,0
-CONV156,SIM-MXXP172W-CONV156,"Plum",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV157,SIM-MXXP172W-CONV157,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV158,SIM-MXXP172W-CONV158,"Plum",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV159,SIM-MXXP172W-CONV159,"boAt",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",0,0,0
-CONV160,SIM-MXXP172W-CONV160,"boAt",COD_NOT_READY,ta,ta,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV161,SIM-MXXP172W-CONV161,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV162,SIM-MXXP172W-CONV162,"Snitch",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV163,SIM-MXXP172W-CONV163,"boAt",CUSTOMER_NOT_REACHABLE,hinglish,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV164,SIM-MXXP172W-CONV164,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV165,SIM-MXXP172W-CONV165,"Mamaearth",CUSTOMER_REFUSED,ta,ta,rto,unclear,false,"Expected rto, predicted unclear",0,0,0
-CONV166,SIM-MXXP172W-CONV166,"Snitch",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV167,SIM-MXXP172W-CONV167,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV168,SIM-MXXP172W-CONV168,"Mamaearth",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV169,SIM-MXXP172W-CONV169,"Bewakoof",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",0,0,0
-CONV170,SIM-MXXP172W-CONV170,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",0,0,0
-CONV171,SIM-MXXP172W-CONV171,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,redirect,reattempt,false,"Expected redirect, predicted reattempt",0,0,0
-CONV172,SIM-MXXP172W-CONV172,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,redirect,redirect,true,"",0,0,0
-CONV173,SIM-MXXP172W-CONV173,"Mamaearth",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV174,SIM-MXXP172W-CONV174,"Bewakoof",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",1,1,0
-CONV175,SIM-MXXP172W-CONV175,"Bewakoof",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV176,SIM-MXXP172W-CONV176,"Mamaearth",CUSTOMER_REFUSED,hinglish,hinglish,close_politely,close_politely,true,"",0,0,0
-CONV177,SIM-MXXP172W-CONV177,"Plum",CUSTOMER_REFUSED,en,en,rto,rto,true,"",0,0,0
-CONV178,SIM-MXXP172W-CONV178,"Mamaearth",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",0,0,0
-CONV179,SIM-MXXP172W-CONV179,"Mamaearth",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
-CONV180,SIM-MXXP172W-CONV180,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV181,SIM-MXXP172W-CONV181,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,redirect,unclear,false,"Expected redirect, predicted unclear",0,0,0
-CONV182,SIM-MXXP172W-CONV182,"Mamaearth",CUSTOMER_NOT_REACHABLE,ta,en,opt_out,opt_out,true,"",0,0,0
-CONV183,SIM-MXXP172W-CONV183,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV184,SIM-MXXP172W-CONV184,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV185,SIM-MXXP172W-CONV185,"Plum",CUSTOMER_NOT_REACHABLE,hi,en,opt_out,opt_out,true,"",0,0,0
-CONV186,SIM-MXXP172W-CONV186,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",0,0,0
-CONV187,SIM-MXXP172W-CONV187,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV188,SIM-MXXP172W-CONV188,"boAt",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",0,0,0
-CONV189,SIM-MXXP172W-CONV189,"Plum",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",0,0,0
-CONV190,SIM-MXXP172W-CONV190,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV191,SIM-MXXP172W-CONV191,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",0,0,0
-CONV192,SIM-MXXP172W-CONV192,"Bewakoof",CUSTOMER_NOT_REACHABLE,ta,ta,close_politely,unclear,false,"Expected close_politely, predicted unclear",0,0,0
-CONV193,SIM-MXXP172W-CONV193,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",0,0,0
-CONV194,SIM-MXXP172W-CONV194,"Bewakoof",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",0,0,0
-CONV195,SIM-MXXP172W-CONV195,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
-CONV196,SIM-MXXP172W-CONV196,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV197,SIM-MXXP172W-CONV197,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",0,0,0
-CONV198,SIM-MXXP172W-CONV198,"Snitch",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",0,0,0
-CONV199,SIM-MXXP172W-CONV199,"Plum",ADDRESS_ISSUE,hi,hi,address_update,address_update,true,"",0,0,0
-CONV200,SIM-MXXP172W-CONV200,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",0,0,0
+CONV001,SIM-MXYXSGSD-CONV001,"Bewakoof",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",443,443,0
+CONV002,SIM-MXYXSGSD-CONV002,"Bewakoof",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",391,390,0
+CONV003,SIM-MXYXSGSD-CONV003,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV004,SIM-MXYXSGSD-CONV004,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",588,588,0
+CONV005,SIM-MXYXSGSD-CONV005,"Plum",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",412,412,0
+CONV006,SIM-MXYXSGSD-CONV006,"boAt",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",444,444,0
+CONV007,SIM-MXYXSGSD-CONV007,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",444,444,0
+CONV008,SIM-MXYXSGSD-CONV008,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,opt_out,opt_out,true,"",171,171,0
+CONV009,SIM-MXYXSGSD-CONV009,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",126,126,0
+CONV010,SIM-MXYXSGSD-CONV010,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,close_politely,close_politely,true,"",124,124,0
+CONV011,SIM-MXYXSGSD-CONV011,"Snitch",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",295,295,0
+CONV012,SIM-MXYXSGSD-CONV012,"Snitch",ADDRESS_ISSUE,en,en,opt_out,opt_out,true,"",282,282,0
+CONV013,SIM-MXYXSGSD-CONV013,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,redirect,reattempt,false,"Expected redirect, predicted reattempt",126,126,0
+CONV014,SIM-MXYXSGSD-CONV014,"Snitch",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",247,247,0
+CONV015,SIM-MXYXSGSD-CONV015,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",459,458,0
+CONV016,SIM-MXYXSGSD-CONV016,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV017,SIM-MXYXSGSD-CONV017,"boAt",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",274,273,0
+CONV018,SIM-MXYXSGSD-CONV018,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",477,477,0
+CONV019,SIM-MXYXSGSD-CONV019,"Snitch",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",293,293,0
+CONV020,SIM-MXYXSGSD-CONV020,"Mamaearth",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",319,319,0
+CONV021,SIM-MXYXSGSD-CONV021,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",619,619,0
+CONV022,SIM-MXYXSGSD-CONV022,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",413,413,0
+CONV023,SIM-MXYXSGSD-CONV023,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV024,SIM-MXYXSGSD-CONV024,"boAt",CUSTOMER_REFUSED,ta,ta,no_promise,no_promise,true,"",118,118,0
+CONV025,SIM-MXYXSGSD-CONV025,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",472,472,0
+CONV026,SIM-MXYXSGSD-CONV026,"Bewakoof",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",256,256,0
+CONV027,SIM-MXYXSGSD-CONV027,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,opt_out,opt_out,true,"",131,131,0
+CONV028,SIM-MXYXSGSD-CONV028,"Mamaearth",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",413,413,0
+CONV029,SIM-MXYXSGSD-CONV029,"boAt",COD_NOT_READY,hi,hi,no_promise,no_promise,true,"",104,104,0
+CONV030,SIM-MXYXSGSD-CONV030,"Mamaearth",CUSTOMER_NOT_REACHABLE,ta,ta,close_politely,unclear,false,"Expected close_politely, predicted unclear",150,150,0
+CONV031,SIM-MXYXSGSD-CONV031,"Bewakoof",ADDRESS_ISSUE,ta,en,opt_out,opt_out,true,"",122,122,0
+CONV032,SIM-MXYXSGSD-CONV032,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",419,418,0
+CONV033,SIM-MXYXSGSD-CONV033,"Snitch",COD_NOT_READY,hinglish,hinglish,no_promise,no_promise,true,"",128,128,0
+CONV034,SIM-MXYXSGSD-CONV034,"boAt",CUSTOMER_REFUSED,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",293,293,0
+CONV035,SIM-MXYXSGSD-CONV035,"Mamaearth",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",265,265,0
+CONV036,SIM-MXYXSGSD-CONV036,"Snitch",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",444,444,0
+CONV037,SIM-MXYXSGSD-CONV037,"Bewakoof",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",375,375,0
+CONV038,SIM-MXYXSGSD-CONV038,"Bewakoof",COD_NOT_READY,ta,ta,prepaid,unclear,false,"Expected prepaid, predicted unclear",478,478,0
+CONV039,SIM-MXYXSGSD-CONV039,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",231,230,0
+CONV040,SIM-MXYXSGSD-CONV040,"Plum",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",302,302,0
+CONV041,SIM-MXYXSGSD-CONV041,"Mamaearth",COD_NOT_READY,ta,ta,prepaid,unclear,false,"Expected prepaid, predicted unclear",307,307,0
+CONV042,SIM-MXYXSGSD-CONV042,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",404,404,0
+CONV043,SIM-MXYXSGSD-CONV043,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,redirect,redirect,true,"",111,111,0
+CONV044,SIM-MXYXSGSD-CONV044,"Plum",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",405,405,0
+CONV045,SIM-MXYXSGSD-CONV045,"Snitch",ADDRESS_ISSUE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV046,SIM-MXYXSGSD-CONV046,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",298,298,0
+CONV047,SIM-MXYXSGSD-CONV047,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,redirect,unclear,false,"Expected redirect, predicted unclear",171,171,0
+CONV048,SIM-MXYXSGSD-CONV048,"Mamaearth",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",388,388,0
+CONV049,SIM-MXYXSGSD-CONV049,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV050,SIM-MXYXSGSD-CONV050,"Snitch",CUSTOMER_NOT_REACHABLE,ta,ta,redirect,unclear,false,"Expected redirect, predicted unclear",291,291,0
+CONV051,SIM-MXYXSGSD-CONV051,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",420,420,0
+CONV052,SIM-MXYXSGSD-CONV052,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",456,456,0
+CONV053,SIM-MXYXSGSD-CONV053,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",226,226,0
+CONV054,SIM-MXYXSGSD-CONV054,"boAt",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",405,405,0
+CONV055,SIM-MXYXSGSD-CONV055,"Snitch",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",367,367,0
+CONV056,SIM-MXYXSGSD-CONV056,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,redirect,unclear,false,"Expected redirect, predicted unclear",111,110,0
+CONV057,SIM-MXYXSGSD-CONV057,"Bewakoof",CUSTOMER_REFUSED,en,en,rto,rto,true,"",311,311,0
+CONV058,SIM-MXYXSGSD-CONV058,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",421,421,0
+CONV059,SIM-MXYXSGSD-CONV059,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",229,228,0
+CONV060,SIM-MXYXSGSD-CONV060,"Bewakoof",CUSTOMER_REFUSED,en,en,rto,rto,true,"",428,428,0
+CONV061,SIM-MXYXSGSD-CONV061,"Snitch",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",244,243,0
+CONV062,SIM-MXYXSGSD-CONV062,"Mamaearth",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",211,211,0
+CONV063,SIM-MXYXSGSD-CONV063,"Bewakoof",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",413,413,0
+CONV064,SIM-MXYXSGSD-CONV064,"Bewakoof",CUSTOMER_REFUSED,ta,ta,rto,unclear,false,"Expected rto, predicted unclear",412,412,0
+CONV065,SIM-MXYXSGSD-CONV065,"Bewakoof",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",228,228,0
+CONV066,SIM-MXYXSGSD-CONV066,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",555,554,0
+CONV067,SIM-MXYXSGSD-CONV067,"Snitch",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",277,277,0
+CONV068,SIM-MXYXSGSD-CONV068,"Bewakoof",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",299,298,0
+CONV069,SIM-MXYXSGSD-CONV069,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",416,416,0
+CONV070,SIM-MXYXSGSD-CONV070,"Mamaearth",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",409,409,0
+CONV071,SIM-MXYXSGSD-CONV071,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",227,227,0
+CONV072,SIM-MXYXSGSD-CONV072,"Bewakoof",CUSTOMER_REFUSED,hinglish,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",182,182,0
+CONV073,SIM-MXYXSGSD-CONV073,"Bewakoof",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",347,347,0
+CONV074,SIM-MXYXSGSD-CONV074,"Snitch",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",253,253,0
+CONV075,SIM-MXYXSGSD-CONV075,"Snitch",CUSTOMER_REFUSED,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",103,103,0
+CONV076,SIM-MXYXSGSD-CONV076,"Snitch",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",226,226,0
+CONV077,SIM-MXYXSGSD-CONV077,"Plum",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",239,239,0
+CONV078,SIM-MXYXSGSD-CONV078,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",230,230,0
+CONV079,SIM-MXYXSGSD-CONV079,"boAt",CUSTOMER_REFUSED,en,en,rto,rto,true,"",416,416,0
+CONV080,SIM-MXYXSGSD-CONV080,"boAt",ADDRESS_ISSUE,en,en,no_reply,no_reply,true,"",0,0,0
+CONV081,SIM-MXYXSGSD-CONV081,"Plum",ADDRESS_ISSUE,en,en,opt_out,opt_out,true,"",115,115,0
+CONV082,SIM-MXYXSGSD-CONV082,"Plum",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",411,411,0
+CONV083,SIM-MXYXSGSD-CONV083,"Mamaearth",ADDRESS_ISSUE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
+CONV084,SIM-MXYXSGSD-CONV084,"Plum",CUSTOMER_NOT_REACHABLE,ta,ta,redirect,unclear,false,"Expected redirect, predicted unclear",117,117,0
+CONV085,SIM-MXYXSGSD-CONV085,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",206,206,0
+CONV086,SIM-MXYXSGSD-CONV086,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",273,273,0
+CONV087,SIM-MXYXSGSD-CONV087,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",213,213,0
+CONV088,SIM-MXYXSGSD-CONV088,"Bewakoof",ADDRESS_ISSUE,ta,en,opt_out,opt_out,true,"",113,113,0
+CONV089,SIM-MXYXSGSD-CONV089,"Bewakoof",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",292,291,0
+CONV090,SIM-MXYXSGSD-CONV090,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",358,358,0
+CONV091,SIM-MXYXSGSD-CONV091,"Plum",CUSTOMER_REFUSED,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",449,449,0
+CONV092,SIM-MXYXSGSD-CONV092,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",235,235,0
+CONV093,SIM-MXYXSGSD-CONV093,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",111,111,0
+CONV094,SIM-MXYXSGSD-CONV094,"boAt",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",413,412,0
+CONV095,SIM-MXYXSGSD-CONV095,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",295,295,0
+CONV096,SIM-MXYXSGSD-CONV096,"boAt",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",317,317,0
+CONV097,SIM-MXYXSGSD-CONV097,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
+CONV098,SIM-MXYXSGSD-CONV098,"Plum",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",221,220,0
+CONV099,SIM-MXYXSGSD-CONV099,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",426,426,0
+CONV100,SIM-MXYXSGSD-CONV100,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",408,407,0
+CONV101,SIM-MXYXSGSD-CONV101,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",368,368,0
+CONV102,SIM-MXYXSGSD-CONV102,"Plum",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",416,416,0
+CONV103,SIM-MXYXSGSD-CONV103,"Mamaearth",COD_NOT_READY,ta,ta,no_promise,no_promise,true,"",176,176,0
+CONV104,SIM-MXYXSGSD-CONV104,"Bewakoof",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",246,246,0
+CONV105,SIM-MXYXSGSD-CONV105,"boAt",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",104,104,0
+CONV106,SIM-MXYXSGSD-CONV106,"boAt",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",272,272,0
+CONV107,SIM-MXYXSGSD-CONV107,"Plum",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",241,241,0
+CONV108,SIM-MXYXSGSD-CONV108,"Snitch",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",217,216,0
+CONV109,SIM-MXYXSGSD-CONV109,"Bewakoof",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",233,233,0
+CONV110,SIM-MXYXSGSD-CONV110,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",420,420,0
+CONV111,SIM-MXYXSGSD-CONV111,"Snitch",ADDRESS_ISSUE,en,en,no_reply,no_reply,true,"",0,0,0
+CONV112,SIM-MXYXSGSD-CONV112,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",249,249,0
+CONV113,SIM-MXYXSGSD-CONV113,"boAt",CUSTOMER_REFUSED,en,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",94,94,0
+CONV114,SIM-MXYXSGSD-CONV114,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",224,224,0
+CONV115,SIM-MXYXSGSD-CONV115,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,no_reply,no_reply,true,"",0,0,0
+CONV116,SIM-MXYXSGSD-CONV116,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",382,382,0
+CONV117,SIM-MXYXSGSD-CONV117,"boAt",CUSTOMER_NOT_REACHABLE,ta,ta,redirect,unclear,false,"Expected redirect, predicted unclear",210,210,0
+CONV118,SIM-MXYXSGSD-CONV118,"boAt",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",229,229,0
+CONV119,SIM-MXYXSGSD-CONV119,"Bewakoof",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
+CONV120,SIM-MXYXSGSD-CONV120,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",295,294,0
+CONV121,SIM-MXYXSGSD-CONV121,"boAt",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",336,336,0
+CONV122,SIM-MXYXSGSD-CONV122,"Bewakoof",CUSTOMER_REFUSED,hinglish,hinglish,close_politely,close_politely,true,"",119,119,0
+CONV123,SIM-MXYXSGSD-CONV123,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",236,236,0
+CONV124,SIM-MXYXSGSD-CONV124,"Bewakoof",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",218,218,0
+CONV125,SIM-MXYXSGSD-CONV125,"Bewakoof",CUSTOMER_NOT_REACHABLE,hinglish,en,opt_out,opt_out,true,"",107,107,0
+CONV126,SIM-MXYXSGSD-CONV126,"Mamaearth",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",345,345,0
+CONV127,SIM-MXYXSGSD-CONV127,"Snitch",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",202,202,0
+CONV128,SIM-MXYXSGSD-CONV128,"Bewakoof",ADDRESS_ISSUE,hi,hi,address_update,address_update,true,"",249,249,0
+CONV129,SIM-MXYXSGSD-CONV129,"Bewakoof",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",224,224,0
+CONV130,SIM-MXYXSGSD-CONV130,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",219,218,0
+CONV131,SIM-MXYXSGSD-CONV131,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",410,409,0
+CONV132,SIM-MXYXSGSD-CONV132,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",326,326,0
+CONV133,SIM-MXYXSGSD-CONV133,"Mamaearth",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",234,233,0
+CONV134,SIM-MXYXSGSD-CONV134,"Bewakoof",COD_NOT_READY,en,en,prepaid,prepaid,true,"",313,313,0
+CONV135,SIM-MXYXSGSD-CONV135,"Mamaearth",FUTURE_DELIVERY_REQUESTED,ta,ta,reattempt,reattempt,true,"",199,199,0
+CONV136,SIM-MXYXSGSD-CONV136,"Snitch",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",207,207,0
+CONV137,SIM-MXYXSGSD-CONV137,"Mamaearth",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",234,234,0
+CONV138,SIM-MXYXSGSD-CONV138,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",214,213,0
+CONV139,SIM-MXYXSGSD-CONV139,"Plum",CUSTOMER_REFUSED,hi,hi,no_promise,no_promise,true,"",118,118,0
+CONV140,SIM-MXYXSGSD-CONV140,"Plum",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",339,339,0
+CONV141,SIM-MXYXSGSD-CONV141,"boAt",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",348,348,0
+CONV142,SIM-MXYXSGSD-CONV142,"Mamaearth",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",195,195,0
+CONV143,SIM-MXYXSGSD-CONV143,"Snitch",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",373,373,0
+CONV144,SIM-MXYXSGSD-CONV144,"Bewakoof",COD_NOT_READY,hinglish,hinglish,prepaid,prepaid,true,"",267,267,0
+CONV145,SIM-MXYXSGSD-CONV145,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",253,253,0
+CONV146,SIM-MXYXSGSD-CONV146,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",225,224,0
+CONV147,SIM-MXYXSGSD-CONV147,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,close_politely,unclear,false,"Expected close_politely, predicted unclear",114,114,0
+CONV148,SIM-MXYXSGSD-CONV148,"Bewakoof",ADDRESS_ISSUE,hinglish,hinglish,no_reply,no_reply,true,"",0,0,0
+CONV149,SIM-MXYXSGSD-CONV149,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,redirect,unclear,false,"Expected redirect, predicted unclear",95,95,0
+CONV150,SIM-MXYXSGSD-CONV150,"Snitch",COD_NOT_READY,ta,ta,no_promise,no_promise,true,"",170,170,0
+CONV151,SIM-MXYXSGSD-CONV151,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,no_reply,no_reply,true,"",0,0,0
+CONV152,SIM-MXYXSGSD-CONV152,"Bewakoof",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",325,325,0
+CONV153,SIM-MXYXSGSD-CONV153,"Snitch",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",202,202,0
+CONV154,SIM-MXYXSGSD-CONV154,"Mamaearth",COD_NOT_READY,en,en,prepaid,prepaid,true,"",193,193,0
+CONV155,SIM-MXYXSGSD-CONV155,"boAt",ADDRESS_ISSUE,hi,hi,address_update,address_update,true,"",315,315,0
+CONV156,SIM-MXYXSGSD-CONV156,"Plum",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",299,299,0
+CONV157,SIM-MXYXSGSD-CONV157,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",438,438,0
+CONV158,SIM-MXYXSGSD-CONV158,"Plum",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",299,299,0
+CONV159,SIM-MXYXSGSD-CONV159,"boAt",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",121,121,0
+CONV160,SIM-MXYXSGSD-CONV160,"boAt",COD_NOT_READY,ta,ta,prepaid,unclear,false,"Expected prepaid, predicted unclear",218,217,0
+CONV161,SIM-MXYXSGSD-CONV161,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",200,200,0
+CONV162,SIM-MXYXSGSD-CONV162,"Snitch",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",191,191,0
+CONV163,SIM-MXYXSGSD-CONV163,"boAt",CUSTOMER_NOT_REACHABLE,hinglish,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",108,107,0
+CONV164,SIM-MXYXSGSD-CONV164,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",409,409,0
+CONV165,SIM-MXYXSGSD-CONV165,"Mamaearth",CUSTOMER_REFUSED,ta,ta,rto,unclear,false,"Expected rto, predicted unclear",213,213,0
+CONV166,SIM-MXYXSGSD-CONV166,"Snitch",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",409,409,0
+CONV167,SIM-MXYXSGSD-CONV167,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,reattempt,reattempt,true,"",312,312,0
+CONV168,SIM-MXYXSGSD-CONV168,"Mamaearth",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",377,376,0
+CONV169,SIM-MXYXSGSD-CONV169,"Bewakoof",ADDRESS_ISSUE,ta,ta,address_update,address_update,true,"",266,266,0
+CONV170,SIM-MXYXSGSD-CONV170,"Plum",FUTURE_DELIVERY_REQUESTED,en,en,reattempt,reattempt,true,"",259,259,0
+CONV171,SIM-MXYXSGSD-CONV171,"Mamaearth",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,redirect,reattempt,false,"Expected redirect, predicted reattempt",94,94,0
+CONV172,SIM-MXYXSGSD-CONV172,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,redirect,redirect,true,"",205,205,0
+CONV173,SIM-MXYXSGSD-CONV173,"Mamaearth",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",204,204,0
+CONV174,SIM-MXYXSGSD-CONV174,"Bewakoof",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",202,202,0
+CONV175,SIM-MXYXSGSD-CONV175,"Bewakoof",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",199,199,0
+CONV176,SIM-MXYXSGSD-CONV176,"Mamaearth",CUSTOMER_REFUSED,hinglish,hinglish,close_politely,close_politely,true,"",97,97,0
+CONV177,SIM-MXYXSGSD-CONV177,"Plum",CUSTOMER_REFUSED,en,en,rto,rto,true,"",197,197,0
+CONV178,SIM-MXYXSGSD-CONV178,"Mamaearth",CUSTOMER_REFUSED,hi,hi,rto,unclear,false,"Expected rto, predicted unclear",203,203,0
+CONV179,SIM-MXYXSGSD-CONV179,"Mamaearth",FUTURE_DELIVERY_REQUESTED,hinglish,hinglish,reattempt,reattempt,true,"",222,222,0
+CONV180,SIM-MXYXSGSD-CONV180,"Snitch",CUSTOMER_NOT_REACHABLE,hinglish,en,close_politely,unclear,false,"Expected close_politely, predicted unclear",88,88,0
+CONV181,SIM-MXYXSGSD-CONV181,"Plum",CUSTOMER_NOT_REACHABLE,hi,hi,redirect,unclear,false,"Expected redirect, predicted unclear",109,109,0
+CONV182,SIM-MXYXSGSD-CONV182,"Mamaearth",CUSTOMER_NOT_REACHABLE,ta,en,opt_out,opt_out,true,"",100,100,0
+CONV183,SIM-MXYXSGSD-CONV183,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",374,374,0
+CONV184,SIM-MXYXSGSD-CONV184,"Mamaearth",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV185,SIM-MXYXSGSD-CONV185,"Plum",CUSTOMER_NOT_REACHABLE,hi,en,opt_out,opt_out,true,"",110,110,0
+CONV186,SIM-MXYXSGSD-CONV186,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,close_politely,close_politely,true,"",109,109,0
+CONV187,SIM-MXYXSGSD-CONV187,"Mamaearth",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",208,208,0
+CONV188,SIM-MXYXSGSD-CONV188,"boAt",FUTURE_DELIVERY_REQUESTED,hi,hi,reattempt,reattempt,true,"",184,184,0
+CONV189,SIM-MXYXSGSD-CONV189,"Plum",CUSTOMER_NOT_REACHABLE,en,en,reattempt,reattempt,true,"",195,195,0
+CONV190,SIM-MXYXSGSD-CONV190,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",427,427,0
+CONV191,SIM-MXYXSGSD-CONV191,"boAt",ADDRESS_ISSUE,en,en,address_update,address_update,true,"",289,289,0
+CONV192,SIM-MXYXSGSD-CONV192,"Bewakoof",CUSTOMER_NOT_REACHABLE,ta,ta,close_politely,unclear,false,"Expected close_politely, predicted unclear",99,99,0
+CONV193,SIM-MXYXSGSD-CONV193,"Plum",COD_NOT_READY,hi,hi,prepaid,unclear,false,"Expected prepaid, predicted unclear",208,208,0
+CONV194,SIM-MXYXSGSD-CONV194,"Bewakoof",CUSTOMER_NOT_REACHABLE,ta,ta,reattempt,reattempt,true,"",202,202,0
+CONV195,SIM-MXYXSGSD-CONV195,"boAt",CUSTOMER_NOT_REACHABLE,hi,hi,no_reply,no_reply,true,"",0,0,0
+CONV196,SIM-MXYXSGSD-CONV196,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",181,181,0
+CONV197,SIM-MXYXSGSD-CONV197,"boAt",ADDRESS_ISSUE,hinglish,hinglish,address_update,address_update,true,"",544,544,0
+CONV198,SIM-MXYXSGSD-CONV198,"Snitch",CUSTOMER_REFUSED,hinglish,hinglish,rto,rto,true,"",308,308,0
+CONV199,SIM-MXYXSGSD-CONV199,"Plum",ADDRESS_ISSUE,hi,hi,address_update,address_update,true,"",290,290,0
+CONV200,SIM-MXYXSGSD-CONV200,"Plum",CUSTOMER_NOT_REACHABLE,hinglish,hinglish,reattempt,reattempt,true,"",274,274,0

@@ -4,57 +4,100 @@ import { prisma } from "@/lib/prisma";
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
-  const demoMode = new URL(request.url).searchParams.get("demo") === "true";
+  const sp = new URL(request.url).searchParams;
+  const days = Math.min(90, Math.max(1, Number(sp.get("days") ?? 30)));
+  const brand = sp.get("brand")?.trim();
+  const city = sp.get("city")?.trim();
+  const reason = sp.get("reason")?.trim();
+  const status = sp.get("status")?.trim();
+  const lang = sp.get("lang")?.trim();
+  const source = sp.get("source")?.trim() ?? "all";
+
+  const since = new Date(Date.now() - days * 86_400_000);
+  const shipmentWhere: Record<string, unknown> = {
+    createdAt: { gte: since },
+  };
+  if (brand && brand !== "all") shipmentWhere.brand = brand;
+  if (city && city !== "all") shipmentWhere.city = city;
+  if (reason && reason !== "all") shipmentWhere.reasonCode = reason;
+  if (status && status !== "all") shipmentWhere.status = status;
+  if (lang && lang !== "all") shipmentWhere.preferredLang = lang;
+  if (source === "demo") shipmentWhere.isDemo = true;
+  if (source === "real") shipmentWhere.isDemo = false;
 
   try {
     const [
-      totalNdrs,
-      pendingConversations,
-      contactedCount,
-      rescuedCount,
-      rtoConfirmed,
-      reattemptScheduled,
-      shipmentsByReason,
-      convsByLang,
-      recentShipments,
-      resolvedConvs,
-      agentCosts,
+      shipments,
+      distinctBrands,
+      distinctCities,
       latestIngestion,
       allRunsAgg,
+      demoCount,
+      realCount,
     ] = await Promise.all([
-      prisma.shipment.count(),
-      prisma.conversation.count({ where: { status: "open" } }),
-      prisma.conversation.count(),
-      prisma.shipment.count({ where: { status: { in: ["reattempt_scheduled", "address_updated", "prepaid"] } } }),
-      prisma.shipment.count({ where: { status: "rto_confirmed" } }),
-      prisma.shipment.count({ where: { status: "reattempt_scheduled" } }),
-      prisma.shipment.groupBy({ by: ["reasonCode"], _count: { _all: true } }),
-      prisma.conversation.groupBy({ by: ["language"], _count: { _all: true } }),
       prisma.shipment.findMany({
+        where: shipmentWhere,
         orderBy: { updatedAt: "desc" },
-        take: 10,
-        select: { awb: true, brand: true, reasonCode: true, status: true, preferredLang: true, updatedAt: true },
+        select: {
+          id: true,
+          awb: true,
+          brand: true,
+          city: true,
+          reasonCode: true,
+          status: true,
+          preferredLang: true,
+          isDemo: true,
+          createdAt: true,
+          updatedAt: true,
+          conversations: {
+            select: {
+              id: true,
+              status: true,
+              language: true,
+              createdAt: true,
+              resolvedAt: true,
+              agentExecutions: { select: { estimatedCostInr: true } },
+            },
+          },
+        },
       }),
-      prisma.conversation.findMany({
-        where: { resolvedAt: { not: null } },
-        select: { createdAt: true, resolvedAt: true },
-        take: 500,
+      prisma.shipment.findMany({ distinct: ["brand"], select: { brand: true }, orderBy: { brand: "asc" } }),
+      prisma.shipment.findMany({
+        where: { city: { not: null } },
+        distinct: ["city"],
+        select: { city: true },
+        orderBy: { city: "asc" },
       }),
-      prisma.agentExecution.aggregate({ _sum: { estimatedCostInr: true } }),
       prisma.ingestionRun.findFirst({ orderBy: { startedAt: "desc" } }),
       prisma.ingestionRun.aggregate({
         _sum: { totalRetrieved: true, newEvents: true, duplicateEvents: true, failedEvents: true },
       }),
+      prisma.shipment.count({ where: { isDemo: true } }),
+      prisma.shipment.count({ where: { isDemo: false } }),
     ]);
 
-    const resolutionMinutes = resolvedConvs
-      .map((c) => (c.resolvedAt!.getTime() - c.createdAt.getTime()) / 60000)
+    const totalNdrs = shipments.length;
+    const rescuedStatuses = new Set(["reattempt_scheduled", "address_updated", "prepaid"]);
+    const rescuedCount = shipments.filter((s) => rescuedStatuses.has(s.status)).length;
+    const rtoConfirmed = shipments.filter((s) => s.status === "rto_confirmed").length;
+    const reattemptScheduled = shipments.filter((s) => s.status === "reattempt_scheduled").length;
+
+    const allConvs = shipments.flatMap((s) => s.conversations);
+    const pendingConversations = allConvs.filter((c) => c.status === "open").length;
+    const contactedCount = shipments.filter((s) => s.conversations.length > 0).length;
+
+    const resolutionMinutes = allConvs
+      .filter((c) => c.resolvedAt)
+      .map((c) => Math.max(1, (c.resolvedAt!.getTime() - c.createdAt.getTime()) / 60_000))
       .sort((a, b) => a - b);
     const medianResolutionMinutes = resolutionMinutes.length
       ? Math.round(resolutionMinutes[Math.floor(resolutionMinutes.length / 2)])
       : 0;
 
-    const totalAiCost = agentCosts._sum.estimatedCostInr ?? 0;
+    const totalAiCost = allConvs
+      .flatMap((c) => c.agentExecutions)
+      .reduce((sum, ex) => sum + (ex.estimatedCostInr ?? 0), 0);
+
     const rescuePct = totalNdrs > 0 ? Number(((rescuedCount / totalNdrs) * 100).toFixed(1)) : 0;
     const reattemptActionedPct =
       reattemptScheduled + rtoConfirmed > 0
@@ -63,8 +106,39 @@ export async function GET(request: NextRequest) {
     const estimatedRtoSavingsInr = rescuedCount * 175;
     const costPerRescuedInr = rescuedCount > 0 ? Number((totalAiCost / rescuedCount).toFixed(2)) : 0;
 
+    // Distributions
+    const reasonMap = new Map<string, number>();
+    const langMap = new Map<string, number>();
+    const dailyMap = new Map<string, { date: string; total: number; rescued: number; rto: number }>();
+    const brandMap = new Map<string, { brand: string; rescued: number; rto: number; open: number }>();
+
+    for (const s of shipments) {
+      reasonMap.set(s.reasonCode, (reasonMap.get(s.reasonCode) ?? 0) + 1);
+      const l = s.preferredLang ?? "en";
+      langMap.set(l, (langMap.get(l) ?? 0) + 1);
+
+      const dayKey = s.createdAt.toISOString().slice(0, 10);
+      const dayEntry = dailyMap.get(dayKey) ?? { date: dayKey, total: 0, rescued: 0, rto: 0 };
+      dayEntry.total += 1;
+      if (rescuedStatuses.has(s.status)) dayEntry.rescued += 1;
+      if (s.status === "rto_confirmed") dayEntry.rto += 1;
+      dailyMap.set(dayKey, dayEntry);
+
+      const bEntry = brandMap.get(s.brand) ?? { brand: s.brand, rescued: 0, rto: 0, open: 0 };
+      if (rescuedStatuses.has(s.status)) bEntry.rescued += 1;
+      else if (s.status === "rto_confirmed") bEntry.rto += 1;
+      else bEntry.open += 1;
+      brandMap.set(s.brand, bEntry);
+    }
+
+    const dailySeries = Array.from(dailyMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+
     return NextResponse.json({
-      demoMode: false,
+      counts: { demoShipments: demoCount, realShipments: realCount },
+      filterOptions: {
+        brands: distinctBrands.map((b) => b.brand),
+        cities: distinctCities.map((c) => c.city!).filter(Boolean),
+      },
       kpis: {
         totalNdrs,
         pendingConversations,
@@ -77,15 +151,25 @@ export async function GET(request: NextRequest) {
         estimatedRtoSavingsInr,
         costPerRescuedInr,
       },
-      reasonDistribution: shipmentsByReason.map((r) => ({
-        reason: r.reasonCode,
-        count: r._count._all,
+      reasonDistribution: Array.from(reasonMap.entries()).map(([reason, count]) => ({ reason, count })),
+      languageDistribution: Array.from(langMap.entries()).map(([language, count]) => ({ language, count })),
+      dailyNdrVolume: dailySeries,
+      recoveryVsRto: [
+        { name: "Rescued", value: rescuedCount },
+        { name: "RTO Confirmed", value: rtoConfirmed },
+        { name: "Open / In Progress", value: Math.max(0, totalNdrs - rescuedCount - rtoConfirmed) },
+      ],
+      brandOutcomes: Array.from(brandMap.values()),
+      recentActivity: shipments.slice(0, 10).map((s) => ({
+        awb: s.awb,
+        brand: s.brand,
+        city: s.city,
+        reasonCode: s.reasonCode,
+        status: s.status,
+        isDemo: s.isDemo,
+        preferredLang: s.preferredLang,
+        updatedAt: s.updatedAt,
       })),
-      languageDistribution: convsByLang.map((l) => ({
-        language: l.language,
-        count: l._count._all,
-      })),
-      recentActivity: recentShipments,
       ingestion: {
         lastSyncAt: latestIngestion?.completedAt ?? latestIngestion?.startedAt ?? null,
         lastStatus: latestIngestion?.status ?? "never_run",
@@ -93,53 +177,13 @@ export async function GET(request: NextRequest) {
         newEvents: allRunsAgg._sum.newEvents ?? 0,
         duplicateEvents: allRunsAgg._sum.duplicateEvents ?? 0,
         failedEvents: allRunsAgg._sum.failedEvents ?? 0,
-        backlog: await prisma.shipment.count({ where: { status: "ndr_open" } }),
+        backlog: shipments.filter((s) => s.status === "ndr_open").length,
       },
     });
   } catch (error) {
-    if (demoMode) {
-      return NextResponse.json({
-        demoMode: true,
-        kpis: {
-          totalNdrs: 248,
-          pendingConversations: 34,
-          contactedCount: 214,
-          rescuedCount: 152,
-          rtoConfirmed: 28,
-          rescuePct: 61.3,
-          reattemptActionedPct: 84.4,
-          medianResolutionMinutes: 18,
-          estimatedRtoSavingsInr: 26600,
-          costPerRescuedInr: 1.45,
-        },
-        reasonDistribution: [
-          { reason: "CUSTOMER_NOT_REACHABLE", count: 96 },
-          { reason: "ADDRESS_ISSUE", count: 58 },
-          { reason: "FUTURE_DELIVERY_REQUESTED", count: 42 },
-          { reason: "COD_NOT_READY", count: 31 },
-          { reason: "CUSTOMER_REFUSED", count: 21 },
-        ],
-        languageDistribution: [
-          { language: "en", count: 78 },
-          { language: "hinglish", count: 69 },
-          { language: "hi", count: 41 },
-          { language: "ta", count: 26 },
-        ],
-        recentActivity: [],
-        ingestion: {
-          lastSyncAt: null,
-          lastStatus: "demo_mode",
-          totalRetrieved: 0,
-          newEvents: 0,
-          duplicateEvents: 0,
-          failedEvents: 0,
-          backlog: 0,
-        },
-      });
-    }
     return NextResponse.json(
-      { error: "Database unavailable", detail: error instanceof Error ? error.message : "Unknown error" },
-      { status: 503 }
+      { error: "Failed to load dashboard data", detail: error instanceof Error ? error.message : "Unknown error" },
+      { status: 500 }
     );
   }
 }

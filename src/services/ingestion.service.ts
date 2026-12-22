@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { encryptPii, hashPhone } from "@/lib/pii";
+import { encryptPii, hashPhone, maskPhone } from "@/lib/pii";
 import { TmsClient } from "@/lib/tms/client";
 import type { TmsNdr } from "@/lib/tms/types";
 
@@ -35,7 +35,9 @@ export async function upsertNdrEvent(event: TmsNdr): Promise<{ isNew: boolean; s
       paymentMode: event.payment_mode ?? null,
       codAmount: event.cod_amount ?? undefined,
       customerNameEncrypted: encryptPii(event.customer?.name),
+      customerNameMasked: event.customer?.name ? `${event.customer.name.slice(0, 2)}***` : "Customer",
       phoneEncrypted: encryptPii(event.customer?.phone),
+      phoneMasked: maskPhone(event.customer?.phone),
       phoneHash,
       preferredLang: event.customer?.preferred_language ?? null,
       addressLine1Encrypted: encryptPii(event.address?.line1),
@@ -43,6 +45,8 @@ export async function upsertNdrEvent(event: TmsNdr): Promise<{ isNew: boolean; s
       city: event.address?.city ?? null,
       state: event.address?.state ?? null,
       pincodeEncrypted: encryptPii(event.address?.pincode),
+      pincodeMasked: event.address?.pincode ? `${event.address.pincode.slice(0, 2)}****` : null,
+      isDemo: false,
       rawNdr: redacted,
     },
     update: {
