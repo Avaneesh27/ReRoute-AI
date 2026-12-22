@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Shipment {
+  id                    String             @id @default(cuid())
+  awb                   String             @unique
+  brand                 String
+  reasonCode            String
+  courierRemark         String?
+  attemptNo             Int?
+  attemptedAt           DateTime?
+  paymentMode           String?
+  codAmount             Decimal?           @db.Decimal(12, 2)
+  customerNameEncrypted String?
+  phoneEncrypted        String?
+  phoneHash             String?
+  preferredLang         String?
+  addressLine1Encrypted String?
+  landmarkEncrypted     String?
+  city                  String?
+  state                 String?
+  pincodeEncrypted      String?
+  status                String             @default("ndr_open")
+  rawNdr                Json
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  ndrEvents             NdrEvent[]
+  timeline              ShipmentTimeline[]
+  conversations         Conversation[]
+  actions               RecoveryAction[]
+
+  @@index([status, updatedAt])
+  @@index([reasonCode])
+  @@index([brand])
+  @@index([phoneHash])
+}
+
+model NdrEvent {
+  id          String    @id @default(cuid())
+  ndrId       String    @unique
+  shipmentId  String
+  reasonCode  String
+  attemptedAt DateTime?
+  raw         Json
+  createdAt   DateTime  @default(now())
+  shipment    Shipment  @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@index([shipmentId, createdAt])
+}
+
+model Conversation {
+  id               String            @id @default(cuid())
+  shipmentId       String
+  status           String            @default("open")
+  state            String            @default("ndr_received")
+  language         String            @default("en")
+  collectedFields  Json?
+  reminderSent     Boolean           @default(false)
+  humanTakeover    Boolean           @default(false)
+  optedOut         Boolean           @default(false)
+  evalTmsKeyEncrypted String?
+  resolvedAt       DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  shipment         Shipment          @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  messages         Message[]
+  humanAssignments HumanAssignment[]
+  agentExecutions  AgentExecution[]
+
+  @@index([status, updatedAt])
+  @@index([shipmentId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  sender         String
+  textMasked     String
+  language       String?
+  deliveryStatus String       @default("sent")
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+model RecoveryAction {
+  id             String   @id @default(cuid())
+  shipmentId     String
+  actionType     String
+  idempotencyKey String   @unique
+  payload        Json
+  status         String   @default("pending")
+  response       Json?
+  attempts       Int      @default(1)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  shipment       Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@index([shipmentId, status])
+}
+
+model ShipmentTimeline {
+  id         String   @id @default(cuid())
+  shipmentId String
+  eventType  String
+  actor      String   @default("system")
+  metadata   Json
+  createdAt  DateTime @default(now())
+  shipment   Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@index([shipmentId, createdAt])
+}
+
+model BrandConfig {
+  id                   String   @id @default(cuid())
+  brandName            String   @unique
+  tone                 String   @default("polite_professional")
+  supportedLanguages   Json     @default("[\"en\",\"hi\",\"hinglish\",\"ta\"]")
+  allowedActions       Json     @default("[\"reattempt\",\"address_update\",\"prepaid\",\"rto\"]")
+  escalationRules      Json     @default("{\"maxTurns\":6,\"lowConfidenceThreshold\":0.65,\"escalateOnAbuse\":true}")
+  conversationSettings Json     @default("{\"maxReminders\":1,\"reminderDelayMinutes\":30}")
+  active               Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model CustomerPreference {
+  id            String   @id @default(cuid())
+  phoneHash     String   @unique
+  preferredLang String?
+  optedOut      Boolean  @default(false)
+  optedOutAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PincodeCheck {
+  id          String   @id @default(cuid())
+  pincode     String
+  serviceable Boolean
+  city        String?
+  state       String?
+  rawResponse Json?
+  checkedAt   DateTime @default(now())
+
+  @@index([pincode, checkedAt])
+}
+
+model HumanAssignment {
+  id             String       @id @default(cuid())
+  conversationId String
+  operatorName   String
+  status         String       @default("assigned")
+  reason         String?
+  notes          String?
+  assignedAt     DateTime     @default(now())
+  resolvedAt     DateTime?
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, status])
+}
+
+model AgentExecution {
+  id               String       @id @default(cuid())
+  conversationId   String
+  intent           String?
+  detectedLanguage String?
+  confidence       Float?
+  latencyMs        Int
+  promptTokens     Int?
+  completionTokens Int?
+  estimatedCostInr Float?
+  model            String
+  structuredOutput Json?
+  error            String?
+  createdAt        DateTime     @default(now())
+  conversation     Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+model SystemAuditLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, createdAt])
+}
+
+model IngestionRun {
+  id              String    @id @default(cuid())
+  status          String    @default("running")
+  pagesRead       Int       @default(0)
+  totalRetrieved  Int       @default(0)
+  newEvents       Int       @default(0)
+  duplicateEvents Int       @default(0)
+  failedEvents    Int       @default(0)
+  nextPage        Int?
+  errorMessage    String?
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+}

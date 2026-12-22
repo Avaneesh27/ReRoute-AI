@@ -1,0 +1,65 @@
+{
+  "executedAt": "2026-12-21T19:55:14.049Z",
+  "targetBaseUrl": "http://localhost:3012",
+  "runner": "node-http-benchmark",
+  "maxTestedConcurrencyMeetingThresholds": 10,
+  "runnerMemoryRssMb": 93.38,
+  "stages": [
+    {
+      "concurrency": 10,
+      "endpoint": "/api/health",
+      "totalRequests": 50,
+      "successfulRequests": 50,
+      "failedRequests": 0,
+      "errorRatePct": 0,
+      "rps": 9.78,
+      "avgLatencyMs": 948,
+      "p50LatencyMs": 762.08,
+      "p95LatencyMs": 1850.67,
+      "p99LatencyMs": 1903.05,
+      "aborted": false
+    },
+    {
+      "concurrency": 25,
+      "endpoint": "/api/health",
+      "totalRequests": 125,
+      "successfulRequests": 125,
+      "failedRequests": 0,
+      "errorRatePct": 0,
+      "rps": 21.23,
+      "avgLatencyMs": 1018.08,
+      "p50LatencyMs": 919.85,
+      "p95LatencyMs": 2079.94,
+      "p99LatencyMs": 2148.12,
+      "aborted": false
+    },
+    {
+      "concurrency": 50,
+      "endpoint": "/api/health",
+      "totalRequests": 250,
+      "successfulRequests": 250,
+      "failedRequests": 0,
+      "errorRatePct": 0,
+      "rps": 24.78,
+      "avgLatencyMs": 1821.72,
+      "p50LatencyMs": 1852.2,
+      "p95LatencyMs": 2561.71,
+      "p99LatencyMs": 2841.44,
+      "aborted": false
+    },
+    {
+      "concurrency": 100,
+      "endpoint": "/api/health",
+      "totalRequests": 500,
+      "successfulRequests": 500,
+      "failedRequests": 0,
+      "errorRatePct": 0,
+      "rps": 25.42,
+      "avgLatencyMs": 3519.03,
+      "p50LatencyMs": 3691.34,
+      "p95LatencyMs": 4309.83,
+      "p99LatencyMs": 4644.92,
+      "aborted": false
+    }
+  ]
+}
