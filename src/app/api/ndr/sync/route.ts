@@ -1,16 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isInternalAuthorized, safeApiError } from "@/lib/security";
 import { runNdrIngestion } from "@/services/ingestion.service";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-function authorized(request: NextRequest) {
-  const secret = process.env.INTERNAL_API_SECRET;
-  return Boolean(secret && request.headers.get("authorization") === `Bearer ${secret}`);
-}
-
 export async function POST(request: NextRequest) {
-  if (!authorized(request)) {
+  if (!isInternalAuthorized(request.headers.get("authorization"))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -22,10 +18,6 @@ export async function POST(request: NextRequest) {
     const summary = await runNdrIngestion({ startPage, maxPages });
     return NextResponse.json(summary);
   } catch (error) {
-    console.error("NDR sync failed", error instanceof Error ? error.message : "unknown error");
-    return NextResponse.json(
-      { error: "NDR sync failed", detail: error instanceof Error ? error.message : "Unknown error" },
-      { status: 502 }
-    );
+    return safeApiError("ndr_sync", error, "NDR sync failed.", 502);
   }
 }

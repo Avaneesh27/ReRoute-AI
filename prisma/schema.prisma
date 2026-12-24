@@ -260,3 +260,35 @@ model IntegrationConfig {
   lastTestStatus       String?
   updatedAt            DateTime @updatedAt
 }
+
+enum UserRole {
+  ADMIN
+  OPERATIONS_MANAGER
+  OPERATOR
+}
+
+model UserProfile {
+  id        String   @id
+  email     String   @unique
+  fullName  String?
+  role      UserRole @default(OPERATOR)
+  isDemo    Boolean  @default(false)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role, active])
+}
+
+model DemoRequest {
+  id            String   @id @default(cuid())
+  name          String
+  email         String
+  company       String
+  phone         String?
+  monthlyOrders String?
+  message       String?
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+}

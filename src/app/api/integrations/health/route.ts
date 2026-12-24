@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { ADMIN_ONLY } from "@/lib/auth/roles";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 import { encryptPii } from "@/lib/pii";
+import { safeApiError } from "@/lib/security";
 import { getWhatsAppProvider } from "@/services/whatsapp.service";
 
 export const runtime = "nodejs";
 
 export async function GET() {
+  const auth = await requireApiAuth(ADMIN_ONLY);
+  if (auth.errorResponse) return auth.errorResponse;
+
   // 1. Supabase PostgreSQL
   let dbStatus: "connected" | "error" = "error";
   let dbDetail = "Database unreachable";
@@ -15,7 +21,8 @@ export async function GET() {
     dbStatus = "connected";
     dbDetail = "Connected to Supabase PostgreSQL";
   } catch (e) {
-    dbDetail = e instanceof Error ? e.message : "Connection failed";
+    console.error("[INTEGRATION_HEALTH] db error:", e instanceof Error ? e.message : "unknown");
+    dbDetail = "Database connection check failed.";
   }
 
   // 2. TMS Sandbox
@@ -38,8 +45,9 @@ export async function GET() {
         tmsDetail = `TMS returned HTTP ${res.status}`;
       }
     } catch (e) {
+      console.error("[INTEGRATION_HEALTH] tms error:", e instanceof Error ? e.message : "unknown");
       tmsStatus = "error";
-      tmsDetail = e instanceof Error ? e.message : "TMS connection failed";
+      tmsDetail = "TMS connection check failed.";
     }
   }
 
@@ -97,6 +105,12 @@ const configSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAuth(ADMIN_ONLY);
+  if (auth.errorResponse) return auth.errorResponse;
+  if (auth.user.isDemo) {
+    return NextResponse.json({ error: "Demo users cannot modify integration settings." }, { status: 403 });
+  }
+
   const parsed = configSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
@@ -129,9 +143,6 @@ export async function POST(request: NextRequest) {
     });
     return NextResponse.json({ ok: true });
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to save integration config", detail: error instanceof Error ? error.message : "Unknown" },
-      { status: 500 }
-    );
+    return safeApiError("integrations_config_save", error, "Failed to save integration configuration.", 500);
   }
 }

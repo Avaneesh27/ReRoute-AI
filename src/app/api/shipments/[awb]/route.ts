@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 import { decryptPii, maskPhone } from "@/lib/pii";
 
@@ -8,6 +9,9 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ awb: string }> }
 ) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const { awb } = await context.params;
   try {
     const shipment = await prisma.shipment.findUnique({
@@ -26,7 +30,7 @@ export async function GET(
       },
     });
 
-    if (!shipment) {
+    if (!shipment || (auth.user.isDemo && !shipment.isDemo)) {
       return NextResponse.json({ error: "Shipment not found" }, { status: 404 });
     }
 

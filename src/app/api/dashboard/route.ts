@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const sp = new URL(request.url).searchParams;
   const days = Math.min(90, Math.max(1, Number(sp.get("days") ?? 30)));
   const brand = sp.get("brand")?.trim();
@@ -11,7 +15,7 @@ export async function GET(request: NextRequest) {
   const reason = sp.get("reason")?.trim();
   const status = sp.get("status")?.trim();
   const lang = sp.get("lang")?.trim();
-  const source = sp.get("source")?.trim() ?? "all";
+  const source = auth.user.isDemo ? "demo" : (sp.get("source")?.trim() ?? "all");
 
   const since = new Date(Date.now() - days * 86_400_000);
   const shipmentWhere: Record<string, unknown> = {

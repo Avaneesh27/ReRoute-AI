@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ReRoute AI logo">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#0ea5e9" stroke-width="2" opacity="0.45"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">RR</text>
+  <circle cx="49" cy="15" r="5" fill="#10b981"/>
+</svg>

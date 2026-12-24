@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 import { decryptPii, maskPhone } from "@/lib/pii";
 
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const sp = new URL(request.url).searchParams;
   const q = sp.get("q")?.trim();
   const reason = sp.get("reason")?.trim();
@@ -12,7 +16,7 @@ export async function GET(request: NextRequest) {
   const recoveryStatus = sp.get("recoveryStatus")?.trim();
   const brand = sp.get("brand")?.trim();
   const lang = sp.get("lang")?.trim();
-  const source = sp.get("source")?.trim() ?? "all";
+  const source = auth.user.isDemo ? "demo" : (sp.get("source")?.trim() ?? "all");
   const sortBy = sp.get("sortBy") ?? "updatedAt";
   const sortOrder = sp.get("sortOrder") === "asc" ? "asc" : "desc";
   const page = Math.max(1, Number(sp.get("page") ?? 1));

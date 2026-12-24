@@ -1,15 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 import { startConversationForShipment } from "@/lib/agent/orchestrator";
 
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const sp = new URL(request.url).searchParams;
   const filter = sp.get("filter") ?? "all";
 
   const where: Record<string, unknown> = {};
+  if (auth.user.isDemo) where.isDemo = true;
   if (filter === "escalated") where.humanTakeover = true;
   if (filter === "open") where.status = "open";
   if (filter === "opted_out") where.optedOut = true;
@@ -50,6 +55,9 @@ export async function GET(request: NextRequest) {
 const createSchema = z.object({ awb: z.string().min(3) });
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const parsed = createSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
@@ -57,7 +65,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const shipment = await prisma.shipment.findUnique({ where: { awb: parsed.data.awb } });
-    if (!shipment) {
+    if (!shipment || (auth.user.isDemo && !shipment.isDemo)) {
       return NextResponse.json({ error: "Shipment not found" }, { status: 404 });
     }
     const { conversation, messages } = await startConversationForShipment(shipment.id);

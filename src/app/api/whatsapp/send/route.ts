@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { requireApiAuth } from "@/lib/auth/session";
 import { sendWhatsAppReplyForConversation } from "@/services/whatsapp.service";
 
 export const runtime = "nodejs";
@@ -12,6 +13,12 @@ const schema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+  if (auth.user.isDemo) {
+    return NextResponse.json({ error: "Demo users cannot send live WhatsApp messages." }, { status: 403 });
+  }
+
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });

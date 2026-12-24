@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { ADMIN_ONLY } from "@/lib/auth/roles";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 
 export async function GET() {
+  const auth = await requireApiAuth(ADMIN_ONLY);
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const brands = await prisma.brandConfig.findMany({ orderBy: { brandName: "asc" } });
     return NextResponse.json({ items: brands });
@@ -28,6 +33,12 @@ const brandSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAuth(ADMIN_ONLY);
+  if (auth.errorResponse) return auth.errorResponse;
+  if (auth.user.isDemo) {
+    return NextResponse.json({ error: "Demo users cannot modify brand configurations." }, { status: 403 });
+  }
+
   const parsed = brandSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { decryptPii } from "@/lib/pii";
+import { safeApiError, safeEqual } from "@/lib/security";
 import { getWhatsAppProvider, processMetaWebhookEvents } from "@/services/whatsapp.service";
 
 export const runtime = "nodejs";
@@ -11,10 +13,27 @@ export async function GET(request: NextRequest) {
   const token = sp.get("hub.verify_token");
   const challenge = sp.get("hub.challenge");
 
-  const expectedToken = process.env.WHATSAPP_VERIFY_TOKEN?.trim();
-  const cfg = await prisma.integrationConfig.findUnique({ where: { provider: "whatsapp" } }).catch(() => null);
+  const expectedEnvToken = process.env.WHATSAPP_VERIFY_TOKEN?.trim() || null;
+  const cfg = await prisma.integrationConfig
+    .findUnique({ where: { provider: "whatsapp" } })
+    .catch(() => null);
 
-  if (mode === "subscribe" && challenge && token && (token === expectedToken || cfg?.verifyTokenEncrypted)) {
+  let expectedDbToken: string | null = null;
+  if (cfg?.verifyTokenEncrypted) {
+    try {
+      expectedDbToken = decryptPii(cfg.verifyTokenEncrypted);
+    } catch {
+      expectedDbToken = null;
+    }
+  }
+
+  const matched =
+    mode === "subscribe" &&
+    Boolean(challenge) &&
+    Boolean(token) &&
+    (safeEqual(token, expectedEnvToken) || safeEqual(token, expectedDbToken));
+
+  if (matched) {
     await prisma.integrationConfig
       .upsert({
         where: { provider: "whatsapp" },
@@ -48,7 +67,6 @@ export async function POST(request: NextRequest) {
     const summary = await processMetaWebhookEvents(payload);
     return NextResponse.json({ ok: true, ...summary });
   } catch (error) {
-    console.error("WhatsApp webhook error:", error instanceof Error ? error.message : "unknown");
-    return NextResponse.json({ error: "Webhook processing failed" }, { status: 500 });
+    return safeApiError("whatsapp_webhook", error, "Webhook processing failed", 500);
   }
 }

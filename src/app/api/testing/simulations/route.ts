@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
+import { requireApiAuth } from "@/lib/auth/session";
 import {
   runConversationSimulation,
   type SimulationReport,
@@ -46,6 +48,9 @@ function readLatestReportFromDisk(): SimulationReport | null {
 }
 
 export async function GET(request: NextRequest) {
+  const auth = await requireApiAuth(MANAGER_ROLES);
+  if (auth.errorResponse) return auth.errorResponse;
+
   const sp = new URL(request.url).searchParams;
   const download = sp.get("download");
 
@@ -104,6 +109,9 @@ const postSchema = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(request: NextRequest) {
+  const auth = await requireApiAuth(MANAGER_ROLES);
+  if (auth.errorResponse) return auth.errorResponse;
+
   const parsed = postSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });

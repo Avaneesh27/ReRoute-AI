@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { requireApiAuth } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 import { maskPii } from "@/lib/pii";
 import { processCustomerMessage } from "@/lib/agent/orchestrator";
@@ -12,6 +13,9 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const { id } = await context.params;
   try {
     const conversation = await prisma.conversation.findUnique({
@@ -42,7 +46,7 @@ export async function GET(
         agentExecutions: { orderBy: { createdAt: "desc" }, take: 10 },
       },
     });
-    if (!conversation) {
+    if (!conversation || (auth.user.isDemo && !conversation.isDemo)) {
       return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
     }
     if (conversation.unreadCount > 0) {
@@ -78,6 +82,9 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await requireApiAuth();
+  if (auth.errorResponse) return auth.errorResponse;
+
   const { id } = await context.params;
   const parsed = actionSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
@@ -89,7 +96,9 @@ export async function POST(
       where: { id },
       include: { shipment: true },
     });
-    if (!conv) return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    if (!conv || (auth.user.isDemo && !conv.isDemo)) {
+      return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    }
 
     const data = parsed.data;
     if (data.type === "customer_message") {
