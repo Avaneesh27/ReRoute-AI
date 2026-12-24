@@ -29,6 +29,9 @@ export async function GET(request: NextRequest) {
   if (source === "demo") shipmentWhere.isDemo = true;
   if (source === "real") shipmentWhere.isDemo = false;
 
+  const isDemoUser = auth.user.isDemo;
+  const scopeWhere: Record<string, unknown> = isDemoUser ? { isDemo: true } : {};
+
   try {
     const [
       shipments,
@@ -54,6 +57,7 @@ export async function GET(request: NextRequest) {
           createdAt: true,
           updatedAt: true,
           conversations: {
+            where: isDemoUser ? { isDemo: true } : undefined,
             select: {
               id: true,
               status: true,
@@ -65,19 +69,21 @@ export async function GET(request: NextRequest) {
           },
         },
       }),
-      prisma.shipment.findMany({ distinct: ["brand"], select: { brand: true }, orderBy: { brand: "asc" } }),
+      prisma.shipment.findMany({ where: scopeWhere, distinct: ["brand"], select: { brand: true }, orderBy: { brand: "asc" } }),
       prisma.shipment.findMany({
-        where: { city: { not: null } },
+        where: { ...scopeWhere, city: { not: null } },
         distinct: ["city"],
         select: { city: true },
         orderBy: { city: "asc" },
       }),
-      prisma.ingestionRun.findFirst({ orderBy: { startedAt: "desc" } }),
-      prisma.ingestionRun.aggregate({
-        _sum: { totalRetrieved: true, newEvents: true, duplicateEvents: true, failedEvents: true },
-      }),
+      isDemoUser ? Promise.resolve(null) : prisma.ingestionRun.findFirst({ orderBy: { startedAt: "desc" } }),
+      isDemoUser
+        ? Promise.resolve({ _sum: { totalRetrieved: 0, newEvents: 0, duplicateEvents: 0, failedEvents: 0 } })
+        : prisma.ingestionRun.aggregate({
+            _sum: { totalRetrieved: true, newEvents: true, duplicateEvents: true, failedEvents: true },
+          }),
       prisma.shipment.count({ where: { isDemo: true } }),
-      prisma.shipment.count({ where: { isDemo: false } }),
+      isDemoUser ? Promise.resolve(0) : prisma.shipment.count({ where: { isDemo: false } }),
     ]);
 
     const totalNdrs = shipments.length;
@@ -175,8 +181,8 @@ export async function GET(request: NextRequest) {
         updatedAt: s.updatedAt,
       })),
       ingestion: {
-        lastSyncAt: latestIngestion?.completedAt ?? latestIngestion?.startedAt ?? null,
-        lastStatus: latestIngestion?.status ?? "never_run",
+        lastSyncAt: isDemoUser ? null : (latestIngestion?.completedAt ?? latestIngestion?.startedAt ?? null),
+        lastStatus: isDemoUser ? "demo_isolated" : (latestIngestion?.status ?? "never_run"),
         totalRetrieved: allRunsAgg._sum.totalRetrieved ?? 0,
         newEvents: allRunsAgg._sum.newEvents ?? 0,
         duplicateEvents: allRunsAgg._sum.duplicateEvents ?? 0,

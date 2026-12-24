@@ -11,7 +11,10 @@ import * as sessionMod from "@/lib/auth/session";
 import { GET as getDashboard } from "@/app/api/dashboard/route";
 import { GET as getShipments } from "@/app/api/shipments/route";
 import { GET as getBrands, POST as saveBrand } from "@/app/api/settings/brands/route";
-import { POST as triggerTmsSync } from "@/app/api/tms/sync/route";
+import { GET as getTmsSync, POST as triggerTmsSync } from "@/app/api/tms/sync/route";
+import { GET as getDemoStats } from "@/app/api/demo/route";
+import { GET as getShipmentDetail } from "@/app/api/shipments/[awb]/route";
+import { POST as runSimulation } from "@/app/api/testing/simulations/route";
 import { POST as demoLogin } from "@/app/api/auth/demo/route";
 import { POST as submitDemoRequest } from "@/app/api/demo-requests/route";
 import { prisma } from "@/lib/prisma";
@@ -134,5 +137,69 @@ describe("Protected API Route Authorization", () => {
       })
     );
     expect(badRes.status).toBe(400);
+  });
+
+  it("strictly isolates demo users from real DB records and logs", async () => {
+    const demoUser = {
+      id: "demo-1",
+      email: "demo@dellivery.in",
+      fullName: "Demo Presenter",
+      role: "OPERATIONS_MANAGER" as const,
+      isDemo: true,
+    };
+
+    // 1. Dashboard scopes queries to isDemo: true and hides real counts & ingestion runs
+    vi.spyOn(sessionMod, "requireApiAuth").mockResolvedValueOnce({ user: demoUser });
+    const findManySpy = vi.spyOn(prisma.shipment, "findMany").mockResolvedValue([] as never);
+    const ingestionSpy = vi.spyOn(prisma.ingestionRun, "findFirst");
+    vi.spyOn(prisma.shipment, "count").mockResolvedValueOnce(200);
+    const dashRes = await getDashboard(new NextRequest("http://localhost:3000/api/dashboard?source=real"));
+    expect(dashRes.status).toBe(200);
+    const dashJson = await dashRes.json();
+    expect(dashJson.counts.realShipments).toBe(0);
+    expect(dashJson.ingestion.lastStatus).toBe("demo_isolated");
+    expect(ingestionSpy).not.toHaveBeenCalled();
+    expect(findManySpy.mock.calls[0]?.[0]?.where).toMatchObject({ isDemo: true });
+    expect(findManySpy.mock.calls[1]?.[0]?.where).toMatchObject({ isDemo: true });
+    expect(findManySpy.mock.calls[2]?.[0]?.where).toMatchObject({ isDemo: true });
+
+    // 2. Demo stats endpoint masks real shipment count to 0
+    vi.spyOn(sessionMod, "requireApiAuth").mockResolvedValueOnce({ user: demoUser });
+    vi.spyOn(prisma.shipment, "count").mockResolvedValueOnce(200).mockResolvedValueOnce(42);
+    const statsRes = await getDemoStats();
+    const statsJson = await statsRes.json();
+    expect(statsJson).toEqual({ demoShipments: 200, realShipments: 0 });
+
+    // 3. Direct lookup of a real shipment returns 404 for demo users
+    vi.spyOn(sessionMod, "requireApiAuth").mockResolvedValueOnce({ user: demoUser });
+    vi.spyOn(prisma.shipment, "findUnique").mockResolvedValueOnce({
+      id: "real-1",
+      awb: "DLVREAL999",
+      isDemo: false,
+      ndrEvents: [],
+      timeline: [],
+      actions: [],
+      conversations: [],
+    } as never);
+    const detailRes = await getShipmentDetail(
+      new NextRequest("http://localhost:3000/api/shipments/DLVREAL999"),
+      { params: Promise.resolve({ awb: "DLVREAL999" }) }
+    );
+    expect(detailRes.status).toBe(404);
+
+    // 4. Demo users cannot view TMS ingestion logs
+    vi.spyOn(sessionMod, "requireApiAuth").mockResolvedValueOnce({ user: demoUser });
+    const tmsGetRes = await getTmsSync();
+    expect(tmsGetRes.status).toBe(403);
+
+    // 5. Demo users cannot start non-mock or persisted simulations
+    vi.spyOn(sessionMod, "requireApiAuth").mockResolvedValueOnce({ user: demoUser });
+    const simRes = await runSimulation(
+      new NextRequest("http://localhost:3000/api/testing/simulations", {
+        method: "POST",
+        body: JSON.stringify({ action: "start", count: 10, mode: "staging", persist: true }),
+      })
+    );
+    expect(simRes.status).toBe(403);
   });
 });

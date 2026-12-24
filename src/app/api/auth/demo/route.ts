@@ -61,6 +61,7 @@ export async function POST() {
         isDemo: true,
       },
       update: {
+        role: "OPERATIONS_MANAGER",
         isDemo: true,
       },
     });

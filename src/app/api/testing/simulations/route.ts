@@ -129,6 +129,12 @@ export async function POST(request: NextRequest) {
   }
 
   const { count, mode, persist } = parsed.data;
+  if (auth.user.isDemo && (mode !== "mock" || persist)) {
+    return NextResponse.json(
+      { error: "Demo users can only run isolated mock simulations without DB persistence." },
+      { status: 403 }
+    );
+  }
   state.status = "running";
   state.mode = mode;
   state.done = 0;

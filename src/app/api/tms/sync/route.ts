@@ -10,6 +10,9 @@ export const maxDuration = 60;
 export async function GET() {
   const auth = await requireApiAuth(MANAGER_ROLES);
   if (auth.errorResponse) return auth.errorResponse;
+  if (auth.user.isDemo) {
+    return NextResponse.json({ error: "Demo users cannot view real TMS ingestion logs." }, { status: 403 });
+  }
 
   try {
     const [latest, runs, config] = await Promise.all([

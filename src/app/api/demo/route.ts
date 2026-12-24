@@ -12,7 +12,10 @@ export async function GET() {
   if (auth.errorResponse) return auth.errorResponse;
 
   try {
-    return NextResponse.json(await getDemoStats());
+    const stats = await getDemoStats();
+    return NextResponse.json(
+      auth.user.isDemo ? { demoShipments: stats.demoShipments, realShipments: 0 } : stats
+    );
   } catch (error) {
     return NextResponse.json(
       { error: "Failed to read demo stats", detail: error instanceof Error ? error.message : "Unknown" },

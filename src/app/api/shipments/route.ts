@@ -54,6 +54,7 @@ export async function GET(request: NextRequest) {
         take: perPage,
         include: {
           conversations: {
+            where: auth.user.isDemo ? { isDemo: true } : undefined,
             orderBy: { updatedAt: "desc" },
             take: 1,
             include: {
